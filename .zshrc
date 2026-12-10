@@ -3,6 +3,12 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 [[ ! -f ~/.zsh/theme/.p10k.zsh ]] || source ~/.zsh/theme/.p10k.zsh
 source ~/.zsh/theme/powerlevel10k/powerlevel10k.zsh-theme
 
+### COMPLETION
+# Ubuntu's /etc/zsh/zshrc already runs compinit; other distros don't.
+if (( ! $+functions[compdef] )); then
+  autoload -Uz compinit && compinit
+fi
+
 ### HISTORY
 HISTSIZE=10000000
 SAVEHIST=10000000
@@ -22,9 +28,9 @@ source <(fzf --zsh)
 alias ..="cd .."
 alias k="kubectl"
 alias python=python3
-alias vpnon="globalprotect connect -p vpn.dynatrace.com -u \"$VPN_USER\""
+alias vpnon='globalprotect connect -p vpn.dynatrace.com -u "$VPN_USER"'
 alias vpnoff="globalprotect disconnect"
-alias bat="batcat"
+(( $+commands[batcat] )) && alias bat="batcat"
 
 ### PATH
 export PATH=$PATH:/usr/local/go/bin
@@ -42,4 +48,4 @@ source ~/.zsh/plugin/common-aliases.plugin.zsh
 source ~/.zsh/plugin/zsh-autosuggestions/zsh-autosuggestions.zsh
 source ~/.zsh/plugin/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source ~/.zsh/plugin/git.plugin.zsh
-source ~/.zsh/.tokens
+[[ -f ~/.zsh/.tokens ]] && source ~/.zsh/.tokens
