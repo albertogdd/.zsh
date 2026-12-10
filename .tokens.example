@@ -1,0 +1,3 @@
+# Copy to .tokens (gitignored) and fill in. Loaded by .zshrc if present.
+export HOMEBREW_GITHUB_API_TOKEN=""
+export VPN_USER=""

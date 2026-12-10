@@ -16,8 +16,6 @@ help:
 ## Install zsh and its submodules
 install:
 	@echo "Installing zsh..."
-	@chmod +x script/install.sh
-	@chmod +x script/upgrade.sh
 	@./script/install.sh
 	@echo "Zsh installed and configured!"
 
@@ -26,9 +24,3 @@ upgrade:
 	@echo "Upgrading zsh submodules..."
 	@./script/upgrade.sh
 	@echo "Zsh submodules upgraded!"
-
-## Copy shell history file to zsh configuration directory
-copy-history:
-	@echo "Copying shell history to ~/.zsh/history..."
-	@cp ~/.history ~/.zsh/.history
-	@echo "Zsh history copied!"
